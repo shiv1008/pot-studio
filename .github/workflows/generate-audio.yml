@@ -1,0 +1,81 @@
+name: Generate Realistic Neural MP3 Audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "Audio language (both, en, hi)"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - en
+          - hi
+      unit:
+        description: "Unit number (0 = all 12 units, or 1-12 to preview)"
+        required: true
+        default: "0"
+        type: string
+      en_voice:
+        description: "English neural voice"
+        required: true
+        default: "en-IN-NeerjaExpressiveNeural"
+        type: choice
+        options:
+          - en-IN-NeerjaExpressiveNeural
+          - en-IN-NeerjaNeural
+          - en-IN-PrabhatNeural
+      hi_voice:
+        description: "Hindi neural voice"
+        required: true
+        default: "hi-IN-SwaraNeural"
+        type: choice
+        options:
+          - hi-IN-SwaraNeural
+          - hi-IN-MadhurNeural
+      rate:
+        description: "Speaking rate (e.g. -5% calm, +0% normal)"
+        required: true
+        default: "-4%"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install edge-tts
+        run: pip install --upgrade edge-tts
+
+      - name: Generate neural MP3 clips
+        run: |
+          python generate_audio.py \
+            --lang "${{ inputs.lang }}" \
+            --unit "${{ inputs.unit }}" \
+            --en-voice "${{ inputs.en_voice }}" \
+            --hi-voice "${{ inputs.hi_voice }}" \
+            --rate "${{ inputs.rate }}"
+
+      - name: Commit & push audio clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add audio/
+          if git diff --staged --quiet; then
+            echo "No new audio changes to commit."
+          else
+            git commit -m "chore(audio): generate neural MP3 voice clips (${{ inputs.lang }}, unit ${{ inputs.unit }})"
+            git push
+          fi
