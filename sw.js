@@ -1,7 +1,8 @@
-/* POT Master Studio — Offline Service Worker (v2 Bilingual EN + HI)
- * Bump CACHE_VERSION whenever you update index.html or any asset so phones pull fresh files.
+/* POT Master Studio — Offline Service Worker (v3 Realistic Voice Studio)
+ * Bump CACHE_VERSION whenever you update index.html or add/replace files so phones pull fresh copies.
  */
-const CACHE_VERSION = "pot-studio-pwa-v2";
+const CACHE_VERSION = "pot-studio-pwa-v3";
+const AUDIO_CACHE = "pot-studio-audio-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -40,6 +41,24 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Dynamic caching for optional Studio MP3 audio files inside ./audio/
+  if (url.pathname.includes("/audio/")) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && res.ok && res.type === "basic") {
+              cache.put(req, res.clone());
+            }
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   if (req.mode === "navigate") {
     event.respondWith(

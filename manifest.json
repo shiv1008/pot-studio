@@ -1,7 +1,7 @@
 {
-  "name": "POT Master Studio (EN + हिंदी) — Units 1–12",
+  "name": "POT Master Studio v3 (EN + हिंदी)",
   "short_name": "POT Studio",
-  "description": "Dual-language English & Hindi offline CITS/NIMI Principles of Teaching app: 12 units, 233 Read & Listen audio cards (EN/HI/Both), 12 vector diagrams, 48 flashcards, 60 MCQs, 36-min timer, and revision tools.",
+  "description": "Dual-language English & Hindi offline CITS/NIMI Principles of Teaching app with smart Neural Voice Studio, Pitch/Pause presets, optional Studio MP3 support, 12 units, 233 audio cards, 12 diagrams, 48 flashcards, and 60 MCQs.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
