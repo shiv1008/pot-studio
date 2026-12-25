@@ -1,7 +1,7 @@
 {
-  "name": "POT Master Studio v3 (EN + हिंदी)",
+  "name": "POT Master Studio — CITS/NIMI Bilingual PWA",
   "short_name": "POT Studio",
-  "description": "Dual-language English & Hindi offline CITS/NIMI Principles of Teaching app with smart Neural Voice Studio, Pitch/Pause presets, optional Studio MP3 support, 12 units, 233 audio cards, 12 diagrams, 48 flashcards, and 60 MCQs.",
+  "description": "Modern offline English & Hindi CITS/NIMI Principles of Teaching app with SM-2 spaced repetition, 100-Q DGT CBT simulator, 60 flashcards, 14 vector diagrams, Lesson/Demo Plan Builder, and Neural/Studio MP3 voice reader.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,12 +11,13 @@
     "minimal-ui"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#0F172A",
+  "background_color": "#090E1A",
   "theme_color": "#0F172A",
   "lang": "en",
   "categories": [
     "education",
-    "books"
+    "books",
+    "productivity"
   ],
   "icons": [
     {
@@ -57,6 +58,17 @@
       ]
     },
     {
+      "name": "SM-2 & CBT Quiz / अभ्यास",
+      "short_name": "Practice",
+      "url": "./index.html#practice",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Diagram Lab / आरेख",
       "short_name": "Diagrams",
       "url": "./index.html#diagrams",
@@ -68,9 +80,9 @@
       ]
     },
     {
-      "name": "Practice / अभ्यास",
-      "short_name": "Practice",
-      "url": "./index.html#practice",
+      "name": "Lesson/Demo Plan Builder",
+      "short_name": "Builder",
+      "url": "./index.html#builder",
       "icons": [
         {
           "src": "./icon-192.png",

@@ -1,7 +1,7 @@
-/* POT Master Studio — Offline Service Worker (v3 Realistic Voice Studio)
- * Bump CACHE_VERSION whenever you update index.html or add/replace files so phones pull fresh copies.
+/* POT Master Studio — Offline Service Worker (v4 Ultimate)
+ * Bump CACHE_VERSION whenever you update index.html or assets so phones pull fresh copies automatically.
  */
-const CACHE_VERSION = "pot-studio-pwa-v3";
+const CACHE_VERSION = "pot-studio-pwa-v4";
 const AUDIO_CACHE = "pot-studio-audio-v1";
 const CORE_ASSETS = [
   "./",
@@ -42,7 +42,20 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Dynamic caching for optional Studio MP3 audio files inside ./audio/
+  // Network-first for ./audio/index.json so newly generated MP3 packs are detected immediately
+  if (url.pathname.endsWith("/audio/index.json")) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok && res.type === "basic") {
+          caches.open(AUDIO_CACHE).then((c) => c.put(req, res.clone()));
+        }
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Dynamic cache-first storage for Studio MP3 narration clips inside ./audio/
   if (url.pathname.includes("/audio/")) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then((cache) =>
@@ -60,22 +73,21 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Always network-first check for audio/index.json so newly generated MP3 packs are discovered immediately
   if (req.mode === "navigate") {
     event.respondWith(
       caches.match("./index.html").then((cached) => {
         if (cached) {
           fetch(req).then((res) => {
             if (res && res.ok && res.type === "basic") {
-              const copy = res.clone();
-              caches.open(CACHE_VERSION).then((c) => c.put("./index.html", copy));
+              caches.open(CACHE_VERSION).then((c) => c.put("./index.html", res.clone()));
             }
           }).catch(() => {});
           return cached;
         }
         return fetch(req).then((res) => {
           if (res && res.ok && res.type === "basic") {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put("./index.html", copy));
+            caches.open(CACHE_VERSION).then((c) => c.put("./index.html", res.clone()));
           }
           return res;
         }).catch(() => caches.match("./index.html"));
@@ -89,8 +101,7 @@ self.addEventListener("fetch", (event) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
         if (res && res.ok && res.type === "basic") {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
+          caches.open(CACHE_VERSION).then((c) => c.put(req, res.clone()));
         }
         return res;
       }).catch(() => caches.match("./index.html"));
