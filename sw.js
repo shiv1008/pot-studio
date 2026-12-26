@@ -1,6 +1,6 @@
 const CACHE_NAME = "pot-master-studio-v5-0";
 const AUDIO_CACHE = "pot-master-studio-v5-audio";
-const CORE_ASSETS = ["./", "./index.html", "./manifest.json"];
+const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
