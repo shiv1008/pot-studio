@@ -1,83 +1,82 @@
-name: Generate Realistic Neural MP3 Audio
+name: Generate Realistic Multi-Accent Neural MP3 Audio (v5)
 
 on:
   workflow_dispatch:
     inputs:
-      lang:
-        description: "Audio language (both, en, hi)"
+      accent:
+        description: "Voice Accent Pack to Generate"
         required: true
-        default: "both"
+        default: "both_default"
         type: choice
         options:
-          - both
-          - en
-          - hi
+          - both_default
+          - en-IN
+          - hi-IN
+          - en-GB
+          - en-US
+          - en-AU
+          - en-IE
+          - en-SC
+          - en-NG
+          - ja-JP
+          - ru-RU
+          - it-IT
+          - ko-KR
+          - fr-FR
+          - de-DE
+          - es-ES
       unit:
-        description: "Unit number (0 = all 12 units, or 1-12 to preview)"
+        description: "Unit number (0 = all 14 units, or 1-14 for fast preview)"
         required: true
-        default: "0"
+        default: "1"
         type: string
-      en_voice:
-        description: "English neural voice"
-        required: true
-        default: "en-IN-NeerjaExpressiveNeural"
-        type: choice
-        options:
-          - en-IN-NeerjaExpressiveNeural
-          - en-IN-NeerjaNeural
-          - en-IN-PrabhatNeural
-      hi_voice:
-        description: "Hindi neural voice"
-        required: true
-        default: "hi-IN-SwaraNeural"
-        type: choice
-        options:
-          - hi-IN-SwaraNeural
-          - hi-IN-MadhurNeural
       rate:
-        description: "Speaking rate (e.g. -5% calm, +0% normal)"
+        description: "Speaking rate (e.g. -4% calm, +0% normal, +6% brisk)"
         required: true
         default: "-4%"
         type: string
+      concurrency:
+        description: "Parallel speed (5 = ~5x faster, 3 = extra gentle)"
+        required: true
+        default: "5"
+        type: choice
+        options:
+          - "5"
+          - "4"
+          - "3"
 
 permissions:
   contents: write
 
 jobs:
-  build-audio:
+  build-audio-v5:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Install edge-tts
         run: pip install --upgrade edge-tts
 
-      - name: Generate neural MP3 clips
+      - name: Generate Realistic Neural MP3 Clips (v5)
         run: |
           python generate_audio.py \
-            --lang "${{ inputs.lang }}" \
+            --scripts narration_scripts_v5.json \
+            --out audio/v5 \
+            --accent "${{ inputs.accent }}" \
             --unit "${{ inputs.unit }}" \
-            --en-voice "${{ inputs.en_voice }}" \
-            --hi-voice "${{ inputs.hi_voice }}" \
-            --rate="${{ inputs.rate }}"  # "=" prevents exit code 2 on "-4%"
+            --rate="${{ inputs.rate }}" \
+            --concurrency "${{ inputs.concurrency }}"
 
-
-
-      - name: Commit & push audio clips
+      - name: Commit & push audio/v5 clips
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add audio/
-          if git diff --staged --quiet; then
-            echo "No new audio changes to commit."
-          else
-            git commit -m "chore(audio): generate neural MP3 voice clips (${{ inputs.lang }}, unit ${{ inputs.unit }})"
-            git push
-          fi
+          git add audio/v5
+          git diff --staged --quiet || (git commit -m "Build v5 neural MP3 audio (${{ inputs.accent }}, unit=${{ inputs.unit }})" && git push)
