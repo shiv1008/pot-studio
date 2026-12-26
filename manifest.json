@@ -1,94 +1,18 @@
 {
-  "name": "POT Master Studio — CITS/NIMI Bilingual PWA",
-  "short_name": "POT Studio",
-  "description": "Modern offline English & Hindi CITS/NIMI Principles of Teaching app with SM-2 spaced repetition, 100-Q DGT CBT simulator, 60 flashcards, 14 vector diagrams, Lesson/Demo Plan Builder, and Neural/Studio MP3 voice reader.",
-  "id": "./",
+  "name": "POT Master Studio v5 \u2014 14-Unit CITS/NIMI Bilingual PWA",
+  "short_name": "POT Studio v5",
+  "description": "Mistake-free 14-Unit CITS/NIMI Training Methodology app: Read, Hear (15 Realistic Accents), Watch (Animated Cinema) & Write (My Notebook) + 152 MCQs & Instructor Tools.",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
-  "orientation": "portrait-primary",
-  "background_color": "#090E1A",
-  "theme_color": "#0F172A",
-  "lang": "en",
-  "categories": [
-    "education",
-    "books",
-    "productivity"
-  ],
+  "background_color": "#0F172A",
+  "theme_color": "#1E3A5F",
+  "orientation": "any",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A5F'/%3E%3Cstop offset='55%25' stop-color='%234338CA'/%3E%3Cstop offset='100%25' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='40' fill='url(%23g)'/%3E%3Ctext x='96' y='102' text-anchor='middle' font-family='system-ui,sans-serif' font-size='56' font-weight='900' fill='%23fff'%3EPOT%3C/text%3E%3Ctext x='96' y='142' text-anchor='middle' font-family='system-ui,sans-serif' font-size='24' font-weight='800' fill='%2399F6E4'%3Ev5 \u2022 14U%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Study Units / इकाइयाँ",
-      "short_name": "Units",
-      "url": "./index.html#units",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "SM-2 & CBT Quiz / अभ्यास",
-      "short_name": "Practice",
-      "url": "./index.html#practice",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Diagram Lab / आरेख",
-      "short_name": "Diagrams",
-      "url": "./index.html#diagrams",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Lesson/Demo Plan Builder",
-      "short_name": "Builder",
-      "url": "./index.html#builder",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
+      "purpose": "any maskable"
     }
   ]
 }

@@ -1,116 +1,27 @@
-/* POT Master Studio — Offline Service Worker (v4 Ultimate)
- * Bump CACHE_VERSION whenever you update index.html or assets so phones pull fresh copies automatically.
- */
-const CACHE_VERSION = "pot-studio-pwa-v4";
-const AUDIO_CACHE = "pot-studio-audio-v1";
-const CORE_ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png",
-  "./apple-touch-icon.png",
-  "./icon.svg"
-];
+const CACHE_NAME = "pot-master-studio-v5-0";
+const AUDIO_CACHE = "pot-master-studio-v5-audio";
+const CORE_ASSETS = ["./", "./index.html", "./manifest.json"];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
 });
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => k.startsWith("pot-studio-pwa-") && k !== CACHE_VERSION)
-            .map((k) => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Network-first for ./audio/index.json so newly generated MP3 packs are detected immediately
-  if (url.pathname.endsWith("/audio/index.json")) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.ok && res.type === "basic") {
-          caches.open(AUDIO_CACHE).then((c) => c.put(req, res.clone()));
-        }
-        return res;
-      }).catch(() => caches.match(req))
-    );
+self.addEventListener("fetch", (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET") return;
+  if (url.pathname.endsWith("/audio/v5/index.json")) {
+    e.respondWith(fetch(e.request).then((res) => { if (res.ok) { const c = res.clone(); caches.open(AUDIO_CACHE).then((ca) => ca.put(e.request, c)); } return res; }).catch(() => caches.match(e.request)));
     return;
   }
-
-  // Dynamic cache-first storage for Studio MP3 narration clips inside ./audio/
-  if (url.pathname.includes("/audio/")) {
-    event.respondWith(
-      caches.open(AUDIO_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          if (cached) return cached;
-          return fetch(req).then((res) => {
-            if (res && res.ok && res.type === "basic") {
-              cache.put(req, res.clone());
-            }
-            return res;
-          });
-        })
-      )
-    );
+  if (url.pathname.includes("/audio/v5/") && url.pathname.endsWith(".mp3")) {
+    e.respondWith(caches.open(AUDIO_CACHE).then((cache) => cache.match(e.request).then((hit) => hit || fetch(e.request).then((res) => { if (res.ok) cache.put(e.request, res.clone()); return res; }))));
     return;
   }
-
-  // Always network-first check for audio/index.json so newly generated MP3 packs are discovered immediately
-  if (req.mode === "navigate") {
-    event.respondWith(
-      caches.match("./index.html").then((cached) => {
-        if (cached) {
-          fetch(req).then((res) => {
-            if (res && res.ok && res.type === "basic") {
-              caches.open(CACHE_VERSION).then((c) => c.put("./index.html", res.clone()));
-            }
-          }).catch(() => {});
-          return cached;
-        }
-        return fetch(req).then((res) => {
-          if (res && res.ok && res.type === "basic") {
-            caches.open(CACHE_VERSION).then((c) => c.put("./index.html", res.clone()));
-          }
-          return res;
-        }).catch(() => caches.match("./index.html"));
-      })
-    );
+  if (e.request.mode === "navigate" || url.pathname.endsWith("index.html")) {
+    e.respondWith(fetch(e.request).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE_NAME).then((ca) => ca.put("./index.html", c)); } return res; }).catch(() => caches.match("./index.html")));
     return;
   }
-
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.ok && res.type === "basic") {
-          caches.open(CACHE_VERSION).then((c) => c.put(req, res.clone()));
-        }
-        return res;
-      }).catch(() => caches.match("./index.html"));
-    })
-  );
-});
-
-self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
 });

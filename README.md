@@ -1,48 +1,23 @@
-# POT Master Studio v4 — CITS / NIMI Principles of Teaching PWA
+# POT Master Studio v5 — 14-Unit CITS / NIMI Bilingual Learning Studio
 
-![Bilingual](https://img.shields.io/badge/Language-English%20%2B%20%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80-059669?style=for-the-badge)
-![Offline PWA](https://img.shields.io/badge/PWA-Offline%20Ready-2563EB?style=for-the-badge)
-![MCQs](https://img.shields.io/badge/CBT%20Bank-100%20MCQs-7C3AED?style=for-the-badge)
-![SM--2](https://img.shields.io/badge/Flashcards-60%20SM--2%20SRS-D97706?style=for-the-badge)
+Upgraded to the complete **14-Unit NIMI Training Methodology (3 Months, CITS)** syllabus (`Theory 2.1.01` – `2.14.01`), mistake-free in both **English** and **Hindi (हिंदी)**.
 
-A **modern, offline-first, dual-language (English + हिंदी)** study app built for **CITS / CTI / ITI Principles of Teaching (Training Methodology)** trainees — with realistic **Neural / Studio MP3 narration**, **SM-2 Spaced Repetition flashcards**, a **100-question DGT 2026 CBT Simulator**, **14 vector diagrams**, and a **printable Lesson & Demo Plan Builder** for teaching practice and future instructor careers.
+## What's New in v5
+- **Complete 14 Units:** Adds **Unit 9 (Counseling & Mentoring)**, **Unit 10 (Entrepreneurship Development)**, dedicated **Unit 12 (Interpret NSQF & QP)**, and fixes all Hindi TOC/translation errors from the source manual.
+- **4 Seamless Learning Experiences Inside Every Unit:**
+  1. **Read & Learn:** Instant `EN / हिं / दोनों`, Blur-to-Recall, Pen-Color Notebook Copy Mode, and **Copy-Ready Exam Summary** (formatted for copying cleanly into a physical notebook).
+  2. **Hear, Read & Learn:** Synchronized card-by-card playback with live highlight, auto-scroll, loop, breathing pause, sleep timer & auto-next (`Unit 1 → 14`).
+  3. **Watch, Read, Hear & Learn:** Interactive **HTML5 Canvas Animated Visual Syllabus Cinema** (56 animated scenes across all 14 units) with synchronized EN + हिंदी subtitles, chosen-accent narration, speed/scrub controls, fullscreen, and `.webm` video save.
+  4. **My Notebook:** Docked slide-up **Quick Notebook** usable *while* reading, listening, or watching + full My Notes tab with one-tap **"+ Note"** capture on cards, Cornell/Exam prompts, JSON backup, and **Printable Lined-Notebook Sheet**.
+- **15 Realistic Non-Robotic Voices & Accents:** Indian English (default), Indian Hindi, British, American, Australian, Irish, Scottish, Nigerian, Japanese, Russian, Italian, Korean, French, German, and Spanish.
+- **4 Instructor-Grade Upgrades:**
+  - **5× Faster Parallel Cloud MP3 Generator** (`generate_audio.py` + `.github/workflows/generate-audio.yml`)
+  - **36-Min Micro-Teaching Timer + 5-Point Teach-Back Scorecard**
+  - **Interactive 10-Level NSQF Explorer + Personal SWOT Matrix + 2-Page A4 CV Checker + 3/6/12/36-Month CPD Planner**
+  - **152 Bilingual MCQs** (tagged L1/L2/L3) & **85 SM-2 Spaced Repetition Flashcards**
 
----
-
-## Highlights (v4 Ultimate)
-
-| Area | What's Inside |
-| --- | --- |
-| **Dual Language Toggle** | Instant `EN` · `हिं` · `दोनों` switch in the frosted header across all 12 units, MCQs, flashcards, diagrams, glossary, and UI |
-| **Realistic Human-Like Voice** | Conversational scripts (233 EN + 233 HI), smart neural voice auto-ranking (`★ Natural` / `● Google`), Pitch/Pause sliders, 4 presets, Sleep Timer, Loop Card, live audio waveform bars, **AND** 1-click **GitHub Actions Studio MP3 generator** (`edge-tts` Indian English & Hindi neural voices!) |
-| **SM-2 Spaced Repetition** | 60 bilingual flashcards with `Again / Hard / Good / Easy` intervals (`1d → 6d → 15d → ...`) and **Due Today** smart tracking |
-| **DGT 2026 CBT Simulator** | **100 bilingual MCQs** matching the real 2-hour CITS CBT pattern (`40% CBT Pass · 60% Practical`), with **Question Palette**, **Mark for Review**, **Weak-Unit Drill**, and **Mistake Bank** |
-| **Active Recall Tools** | **Blur Self-Test** inside every unit's Cheat Sheet, **Notebook Pen-Color Copy Mode**, **Daily Streak & XP**, **Exam Countdown**, **Reading Progress Bar**, and **Global Search (`🔍` / `Ctrl+K`)** |
-| **14 Vector Diagrams** | Crisp pinch-zoom SVGs including **Internal vs External Validation (SPT060301)** & **Dale's 3 Learning Modes (Enactive–Iconic–Symbolic)** |
-| **Future Career Tool** | **Interactive Lesson Plan & Demo Plan Builder** with Bloom's action verb chips, automatic **>30 min Demo warning**, and printable HTML export |
-| **Modern Mobile UI** | Frosted glass header, Aurora dark/OLED mode, adjustable font size (`A- / A / A+`), SVG bottom nav, smooth animations |
-
----
-
-## Quick Update Guide (Existing `pot-studio` Repo)
-
-1. Extract **`POT_Master_Studio_PWA_v4_Ultimate.zip`**.
-2. Open your **`pot-studio`** repo on GitHub → **Add file → Upload files**.
-3. Upload **all files from inside `pot-master-studio-pwa/`** (replacing `index.html`, `sw.js`, `manifest.json`, and icons; all user progress stays safe because `localStorage` key `pot_mobile_studio_v1` is unchanged!).
-4. Click **Commit changes**, wait 1–2 minutes, then reopen your installed app online (or tap **More → Phone Guide → Check for Updates**), close and reopen once.
-
----
-
-## 1-Click Human-Like Cloud Voices (Free, No PC Python Needed!)
-
-Because browser drag-and-drop sometimes skips hidden `.github` folders, add the workflow once on GitHub:
-
-1. In your `pot-studio` repo, click **Add file → Create new file**.
-2. Name it exactly: **`.github/workflows/generate-audio.yml`**
-3. Paste the contents of `.github/workflows/generate-audio.yml` from this ZIP and click **Commit changes**.
-4. Open the **Actions** tab → **Generate Realistic Neural MP3 Audio** → **Run workflow**.
-   - First try **`unit: 1`** with **`en-IN-NeerjaExpressiveNeural`** + **`hi-IN-SwaraNeural`** to preview (~30 seconds!).
-   - Then run **`unit: 0`** to generate all 12 units (`both` / `en` / `hi`) — GitHub automatically creates `audio/` + `audio/index.json` and commits them to your repo!
-5. Within 1–2 minutes, your app's Audio Settings badge turns green (**`Studio MP3 (...)`**) and every classmate hears the exact same natural human-like neural voice — cached offline automatically after first play!
-
-*(Prefer generating offline on Windows/Mac? Run `pip install edge-tts && python generate_audio.py --lang both` locally and upload the `audio/` folder in batches of ~100 files.)*
+## How to Upload to GitHub (`shiv1008/pot-studio`)
+1. Extract **`POT_Master_Studio_PWA_v5_14Units.zip`** on your phone or PC.
+2. Upload **`index.html`**, **`manifest.json`**, **`sw.js`**, **`generate_audio.py`**, **`narration_scripts_v5.json`**, and **`README.md`** into the **root** of your `shiv1008/pot-studio` repo (replacing the old v4 files).
+3. Update **`.github/workflows/generate-audio.yml`** inside `.github/workflows/` (open the existing file on GitHub, tap the pencil Edit icon, and paste the new v5 `.github/workflows/generate-audio.yml` content).
+4. Wait ~1 minute for GitHub Pages to deploy, then open your live app and refresh once!
